@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+    <title>Генератор QR-коду</title>
+</head>
+<body>
+    <h1>Генератор QR-коду</h1>
+    <form method="post">
+        <label for="text">Введіть текст:</label>
+        <input type="text" id="text" name="text" value="{{ text|default('') }}" required>
+        <button type="submit">Згенерувати QR-код</button>
+    </form>
+    {% if qr_url %}
+        <h2>Ваш QR-код:</h2>
+        <img src="{{ qr_url }}" alt="QR Code">
+    {% endif %}
+</body>
+</html>
